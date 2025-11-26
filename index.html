@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Wife Anjali</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #ff0099, #1a001a, #000000);
+    text-align: center;
+    color: #ff9adb;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Title */
+h1 {
+    font-size: 75px;
+    margin-top: 40px;
+    font-family: 'Great Vibes', cursive;
+    color: #ff4ecb;
+    text-shadow: 0 0 25px #ff4ecb;
+    animation: glow 2.5s infinite alternate;
+}
+@keyframes glow {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+p {
+    font-size: 24px;
+    width: 90%;
+    margin: auto;
+    color: #ffb6e8;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    margin-top: 35px;
+    background: #ff3bbf;
+    padding: 15px 40px;
+    font-size: 22px;
+    border-radius: 40px;
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 0 20px #ff3bbf;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px #ff4ed2;
+}
+
+/* Surprise message */
+#msg {
+    display: none;
+    margin-top: 40px;
+    font-size: 28px;
+    color: #ff9fe8;
+    text-shadow: 0 0 15px #ff2fb4;
+}
+
+/* Flowers */
+@keyframes fall {
+    to { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Floating hearts */
+.heart-float {
+    position: fixed;
+    bottom: -20px;
+    font-size: 30px;
+    color: #ff4ecb;
+    animation: up 5s linear forwards;
+}
+@keyframes up {
+    to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Signature */
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #ff4ecb;
+    margin-top: 40px;
+    text-shadow: 0 0 25px #ff4ecb;
+}
+
+/* Fireworks canvas */
+#fireworks {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/CantinaBand60.wav" type="audio/wav">
+</audio>
+
+<h1>Happy Birthday My Wife Anjali ❤️</h1>
+<p>Meri jaan Anjali 😘, tu meri zindagi da sab ton khubsurat hissa hai.  
+Har saah tere naam likhda aa ❤️✨</p>
+<p class="birthday-date">Birthday: 27-11-2008 🎂</p>
+
+<button class="btn" onclick="surprise()">Click For Surprise 💌</button>
+
+<div id="msg">
+    I love you endlessly…  
+    Tu meri duniya, meri khushi, mera sab kuch hai ❤️✨
+</div>
+
+<!-- Fireworks -->
+<canvas id="fireworks"></canvas>
+
+<div class="signature">With Love — Your Husband Deep Batth ❤️</div>
+
+<script>
+// Surprise
+function surprise(){
+    document.getElementById("msg").style.display = "block";
+
+    // falling flowers
+    for(let f=0; f<40; f++){
+        let fl = document.createElement("div");
+        fl.innerHTML = "🌸";
+        fl.style.position = "fixed";
+        fl.style.left = Math.random()*innerWidth + "px";
+        fl.style.top = "-30px";
+        fl.style.fontSize = "30px";
+        fl.style.animation = "fall 3s linear forwards";
+        document.body.appendChild(fl);
+        setTimeout(()=>fl.remove(), 3000);
+    }
+
+    // floating hearts
+    for(let h=0; h<20; h++){
+        let ht = document.createElement("div");
+        ht.innerHTML = "💗";
+        ht.className = "heart-float";
+        ht.style.left = Math.random()*innerWidth + "px";
+        ht.style.fontSize = (25 + Math.random()*25) + "px";
+        document.body.appendChild(ht);
+        setTimeout(()=>ht.remove(), 5000);
+    }
+}
+
+// Fireworks
+const c = document.getElementById("fireworks");
+const ctx = c.getContext("2d");
+c.width = innerWidth;
+c.height = innerHeight;
+
+function rand(min,max){return Math.random()*(max-min)+min}
+
+class Firework{
+    constructor(){
+        this.x = rand(0,c.width);
+        this.y = c.height;
+        this.ty = rand(80, c.height/2);
+        this.exploded = false;
+        this.p = [];
+    }
+    update(){
+        if(!this.exploded){
+            this.y -= 6;
+            if(this.y <= this.ty) this.explode();
+        }
+        this.p.forEach(p=>p.update());
+        this.p = this.p.filter(p=>p.a>0);
+    }
+    explode(){
+        this.exploded = true;
+        for(let i=0;i<30;i++) this.p.push(new Particle(this.x,this.y));
+    }
+    draw(){
+        if(!this.exploded){
+            ctx.fillStyle="pink";
+            ctx.beginPath(); ctx.arc(this.x,this.y,3,0,7); ctx.fill();
+        }
+        this.p.forEach(p=>p.draw());
+    }
+}
+class Particle{
+    constructor(x,y){
+        this.x=x; this.y=y;
+        this.a=1; this.s=rand(1,4); this.r=rand(0,7);
+    }
+    update(){
+        this.x+=Math.cos(this.r)*this.s;
+        this.y+=Math.sin(this.r)*this.s;
+        this.a-=0.02;
+    }
+    draw(){
+        ctx.fillStyle=`rgba(255,80,180,${this.a})`;
+        ctx.beginPath(); ctx.arc(this.x,this.y,3,0,7); ctx.fill();
+    }
+}
+
+let fw=[];
+setInterval(()=>fw.push(new Firework()),800);
+
+function animate(){
+    ctx.clearRect(0,0,c.width,c.height);
+    fw.forEach(f=>{f.update();f.draw();});
+    fw = fw.filter(f=>f.p.length>0 || !f.exploded);
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
